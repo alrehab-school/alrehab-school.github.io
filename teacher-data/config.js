@@ -1,0 +1,1 @@
+window.TF = { URL: "https://opwhqgzxurumijuggrxd.supabase.co", KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wd2hxZ3p4dXJ1bWlqdWdncnhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNDI2NTYsImV4cCI6MjExMTgxODY1Nn0.If45dVbuzOjtInBRT8YdmiAbLWSBTD0xwtBWx2s1oHQ", BUCKET: "teacher-photos" };

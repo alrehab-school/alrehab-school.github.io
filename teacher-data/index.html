@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>استمارة البيانات الشخصية والوظيفية للمعلمين</title>
+<link rel="stylesheet" href="common.css"><script src="config.js"></script>
+</head><body><div class="wrap">
+<div class="head"><h1>استمارة بيانات المعلمين</h1><p>مدرسة الرحاب الثانوية المشتركة ببرشوم</p></div>
+<div id="formView" class="card">
+<p style="margin-top:0">الزملاء المعلمون الأفاضل، تحية طيبة 🌹<br>برجاء ملء البيانات الآتية لاستكمال قاعدة بيانات المدرسة. الحقول التي بجانبها <span class="req">*</span> إجبارية.</p>
+<form id="f" novalidate>
+<label>الصورة الشخصية <span class="req">*</span> <span class="hint">(بالموبايل)</span></label>
+<div class="photo-box">
+ <div id="prev" class="preview">بدون صورة</div>
+ <div class="photo-btns">
+  <button type="button" class="sec" id="camBtn">📷 التقاط صورة</button>
+  <button type="button" class="sec" id="galBtn">🖼️ اختيار من المعرض</button>
+ </div>
+</div>
+<input type="file" id="cam" accept="image/*" capture="user" class="hidden">
+<input type="file" id="gal" accept="image/*" class="hidden">
+<div class="err" id="e_photo"></div>
+
+<label for="full_name">1. الاسم بالكامل <span class="req">*</span></label>
+<input type="text" id="full_name" autocomplete="name" maxlength="150"><div class="err" id="e_full_name"></div>
+
+<label for="address">2. محل الإقامة والعنوان <span class="req">*</span></label>
+<input type="text" id="address" autocomplete="street-address" maxlength="300"><div class="err" id="e_address"></div>
+
+<label for="qualification">3. المؤهل الدراسي والتخصص <span class="req">*</span></label>
+<input type="text" id="qualification" maxlength="200" placeholder="مثال: بكالوريوس علوم، قسم الكيمياء"><div class="err" id="e_qualification"></div>
+
+<label for="job_title">4. الوظيفة الحالية <span class="req">*</span></label>
+<input type="text" id="job_title" maxlength="150"><div class="err" id="e_job_title"></div>
+
+<label for="grade">5. الدرجة الوظيفية <span class="req">*</span></label>
+<input type="text" id="grade" maxlength="100"><div class="err" id="e_grade"></div>
+
+<label for="bio">6. نبذة مختصرة عن السيرة الذاتية <span class="req">*</span><br><span class="hint">تتضمن الخبرات العملية وأهم الأعمال والإنجازات</span></label>
+<textarea id="bio" maxlength="4000"></textarea><div class="err" id="e_bio"></div>
+
+<div class="err" id="e_all" style="font-size:1rem"></div>
+<button type="submit" id="send">إرسال البيانات</button>
+<p class="note">البيانات تصل إلى إدارة المدرسة فقط ولا تُنشر.</p>
+</form></div>
+<div id="okView" class="card ok hidden"><div class="tick">✅</div><h2>تم استلام بياناتك</h2><p>جزاكم الله خيرًا. تم إرسال بياناتك بنجاح، ولا تحتاج لإرسالها مرة أخرى.</p></div>
+</div>
+<script>
+const {URL:U,KEY:K,BUCKET:B}=window.TF;
+const $=id=>document.getElementById(id);
+let photoBlob=null;
+const fields=["full_name","address","qualification","job_title","grade","bio"];
+const labels={full_name:"الاسم بالكامل",address:"محل الإقامة والعنوان",qualification:"المؤهل الدراسي والتخصص",job_title:"الوظيفة الحالية",grade:"الدرجة الوظيفية",bio:"النبذة المختصرة"};
+function resize(file){return new Promise((res,rej)=>{
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{const M=900;let w=img.naturalWidth,h=img.naturalHeight;const s=Math.min(1,M/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);
+  const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);
+  c.toBlob(b=>b?res(b):rej(new Error("x")),"image/jpeg",.85);URL.revokeObjectURL(url)};
+ img.onerror=()=>rej(new Error("img"));img.src=url;});}
+async function pick(e){const f=e.target.files[0];if(!f)return;
+ try{photoBlob=await resize(f);$("prev").style.backgroundImage="url("+URL.createObjectURL(photoBlob)+")";$("prev").textContent="";$("prev").classList.add("has");$("e_photo").textContent="";}
+ catch(_){photoBlob=null;$("e_photo").textContent="تعذر قراءة الصورة، جرب صورة أخرى.";}}
+$("camBtn").onclick=()=>$("cam").click();$("galBtn").onclick=()=>$("gal").click();
+$("cam").onchange=pick;$("gal").onchange=pick;
+function validate(){let ok=true;
+ fields.forEach(k=>{const v=$(k).value.trim();const min=k==="bio"?30:2;
+  const bad=v.length<min;$("e_"+k).textContent=bad?(k==="bio"?"اكتب نبذة لا تقل عن بضع جمل (30 حرفًا على الأقل).":"من فضلك اكتب "+labels[k]+"."):"";$(k).classList.toggle("bad",bad);if(bad)ok=false;});
+ if(!photoBlob){$("e_photo").textContent="من فضلك أضف صورتك الشخصية.";ok=false;}
+ if(!ok){const first=document.querySelector(".err:not(:empty)");first&&first.scrollIntoView({behavior:"smooth",block:"center"});}
+ return ok;}
+$("f").addEventListener("submit",async ev=>{ev.preventDefault();$("e_all").textContent="";
+ if(!validate())return;
+ const btn=$("send");btn.disabled=true;btn.textContent="جارٍ الإرسال...";
+ try{
+  const id=crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+  const path=id+".jpg";
+  let r=await fetch(`${U}/storage/v1/object/${B}/${path}`,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"image/jpeg"},body:photoBlob});
+  if(!r.ok)throw new Error("photo "+r.status);
+  const row={id,photo_path:path};fields.forEach(k=>row[k]=$(k).value.trim());
+  r=await fetch(`${U}/rest/v1/teachers`,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json; charset=utf-8",Prefer:"return=minimal"},body:JSON.stringify(row)});
+  if(!r.ok)throw new Error("row "+r.status);
+  $("formView").classList.add("hidden");$("okView").classList.remove("hidden");window.scrollTo(0,0);
+ }catch(e){$("e_all").textContent="تعذر الإرسال. تأكد من الاتصال بالإنترنت وحاول مرة أخرى. بياناتك لم تضِع، ما زالت في الصفحة.";btn.disabled=false;btn.textContent="إرسال البيانات";}
+});
+</script></body></html>

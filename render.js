@@ -20,7 +20,7 @@ if($('h-title')){
  (function(){const T=D.ticker||{},it=(D.tickeritems||[]).filter(x=>x.t);if(T.on===false||!it.length)return;const sp={vslow:140,slow:95,normal:60,fast:38,vfast:24}[T.speed]||60;
  const row=it.map(x=>`<a href="${esc(x.url||'#news')}">${esc(x.t)}</a>`).join('<i class="dot"></i>')+'<i class="dot"></i>';
  const el=document.createElement('div');el.className='tick';el.setAttribute('role','region');el.setAttribute('aria-label','شريط الأخبار');
- el.innerHTML=`<div class="wrap tk"><span class="tl">${ic('mega')} ${esc(T.label||'آخر الأخبار')}</span><div class="tm"><div class="tt" style="--d:${sp}s;animation-direction:${T.dir==='left'?'normal':'reverse'}"><div class="tr">${row}</div><div class="tr" aria-hidden="true">${row}</div></div></div></div>`;
+ el.innerHTML=`<div class="wrap tk"><span class="tl">${ic('mega')} ${esc(T.label||'آخر الأخبار')}</span><div class="tkr"><div class="tt" style="--d:${sp}s;animation-direction:${T.dir==='left'?'normal':'reverse'}"><div class="tr">${row}</div><div class="tr" aria-hidden="true">${row}</div></div></div></div>`;
  document.querySelector('header.top').appendChild(el);document.body.classList.add('hastick')})();
  $('schg').innerHTML=(D.schedules||[]).length?D.schedules.map(d=>`<figure class="sc" onclick="lbi.src='${esc(d.img)}';lb.classList.add('open')"><div class="im"><img src="${esc(d.img)}" alt="${esc(d.title)}" loading="lazy"></div><figcaption><b>${esc(d.title)}</b><small>${esc(d.note||'')}</small></figcaption></figure>`).join(''):'<p class="hint" style="text-align:center"><span class="tag">تُضاف الجداول من إدارة المدرسة</span></p>';
  const q=D.quality||{},ph=(t)=>`<span class="tag">${t}</span>`;
@@ -63,8 +63,12 @@ if($('depts')){
   M.querySelector('.tm-x').addEventListener('click',shut);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('open'))shut()});
   const openT=(t,src)=>{last=src;
-   head.innerHTML=`${pic(t)}<div><b>${esc(t.name)}</b>${t.role?`<span class="role">${esc(t.role)}</span>`:''}</div>`;
-   bodyEl.innerHTML=(t.qual?`<div class="q"><b>المؤهل:</b> ${esc(t.qual)}</div>`:'')+sec('الخبرة',lines(t,'exp'))+sec('المواد والمراحل',lines(t,'subj'))+sec('التدريب والشهادات',lines(t,'train'));
+   const yr=(D.hero&&D.hero.year)||'';
+   const row=(l,a)=>a.length?`<div class="idr"><span class="idl">${l}</span><div class="idv">${a.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>`:'';
+   head.innerHTML=`<img class="idc-logo" src="crest.jpg" alt="شعار المدرسة"><div class="idc-ttl"><b>مدرسة الرحاب الثانوية المشتركة</b><span>ببرشوم · إدارة قها التعليمية</span><em>بطاقة تعريف المعلم</em></div>`;
+   bodyEl.innerHTML=`<div class="idc-top">${pic(t)}<div class="idc-nm"><b>${esc(t.name)}</b>${t.role?`<span class="role">${esc(t.role)}</span>`:''}${t.subject?`<span class="idc-dept">${esc(t.subject)}</span>`:''}</div></div>`
+    +`<div class="idc-rows">${t.qual?`<div class="idr"><span class="idl">المؤهل</span><div class="idv"><p>${esc(t.qual)}</p></div></div>`:''}${row('الخبرة',lines(t,'exp'))}${row('المواد والمراحل',lines(t,'subj'))}${row('التدريب والشهادات',lines(t,'train'))}</div>`
+    +`<div class="idc-foot"><span class="idc-bars" aria-hidden="true"></span><div class="idc-sig"><b>هيئة التدريس</b><span>${yr?`العام الدراسي ${esc(yr)}`:'مدرسة الرحاب الثانوية المشتركة'}</span></div></div>`;
    M.classList.add('open');document.body.style.overflow='hidden';box.scrollTop=0;M.querySelector('.tm-x').focus();};
   $('depts').addEventListener('click',e=>{const b=e.target.closest('.tc[data-i]');if(!b)return;openT(TL[+b.dataset.i],b)});
  }

@@ -44,13 +44,29 @@ if($('depts')){
  const T=D.teachers||[];
  const lines=(t,k)=>{const v=t[k];return (Array.isArray(v)?v:String(v||'').split('\n')).map(x=>String(x).trim()).filter(Boolean)};
  const sec=(l,a)=>a.length?`<div class="tsec"><span class="tsl">${l}</span><ul class="cv">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
- const card=(t,wide)=>{if(!t.name)return `<div class="tc">${avatar('')}<b class="ph">اسم المعلم / المعلمة</b><p class="ph">سطر قصير عن المعلم</p></div>`;
-  const E=lines(t,'exp'),S2=lines(t,'subj'),R=lines(t,'train'),L2=lines(t,'cv');
-  const body=(E.length||S2.length||R.length)?(sec('الخبرة',E)+sec('المواد والمراحل',S2)+sec('التدريب والشهادات',R)):sec('نبذة',L2);
-  const pic=t.photo?`<div class="av pic"><img src="${esc(t.photo)}" alt="${esc(t.name)}" loading="lazy"></div>`:`<div class="av">${esc(String(t.name).trim().charAt(0))}</div>`;
-  return `<div class="tc${wide?' wide':''}"><div class="who">${pic}<div class="whot"><b>${esc(t.name)}</b>${t.role?`<span class="role">${esc(t.role)}</span>`:''}</div></div>${t.qual?`<div class="q"><b>المؤهل:</b> ${esc(t.qual)}</div>`:''}<div class="secs">${body}${(!body&&t.line)?`<p>${esc(t.line)}</p>`:''}</div></div>`};
+ const pic=t=>t.photo?`<div class="av pic"><img src="${esc(t.photo)}" alt="${esc(t.name)}" loading="lazy"></div>`:`<div class="av">${esc(String(t.name).trim().charAt(0))}</div>`;
+ const TL=[];
+ const card=(t,wide)=>{if(!t.name)return `<div class="tc">${avatar('')}<span class="whot"><b class="ph">اسم المعلم / المعلمة</b></span></div>`;
+  const i=TL.push(t)-1;
+  return `<button type="button" class="tc${wide?' wide':''}" data-i="${i}" aria-label="سيرة ${esc(t.name)}">${pic(t)}<span class="whot"><b>${esc(t.name)}</b>${t.role?`<span class="role">${esc(t.role)}</span>`:''}</span><span class="go" aria-hidden="true">‹</span></button>`;};
  const groups=T.length?SUBJECTS.filter(g=>T.some(t=>t.subject===g)).concat(T.map(t=>t.subject).filter((g,i,a)=>!SUBJECTS.includes(g)&&a.indexOf(g)===i)):SUBJECTS.slice();
- $('depts').innerHTML=(T.length?`<p class="tcount">${T.length} معلمًا ومعلمة في ${groups.length} أقسام · البيانات كما وردت في استمارة بيانات المعلمين، بدون بيانات تواصل.</p>`:'')+groups.map(g=>{const L=T.filter(t=>t.subject===g);const cards=L.length?L:[{},{},{}];const cls=L.length===1?' one':(L.length===2?' two':'');
+ $('depts').innerHTML=(T.length?`<p class="tcount">${T.length} معلمًا ومعلمة في ${groups.length} أقسام · اضغط على اسم المعلم لعرض سيرته · بدون بيانات تواصل.</p>`:'')+groups.map(g=>{const L=T.filter(t=>t.subject===g);const cards=L.length?L:[{},{},{}];const cls=L.length===1?' one':(L.length===2?' two':'');
   return `<div class="dept"><h3>${ic(SUBJ_ICON[g]||'book')}${esc(g)}${L.length>1?`<span class="dcnt">${L.length} معلمين</span>`:''}</h3><div class="tg${cls}">${cards.map(t=>card(t,L.length===1)).join('')}</div></div>`}).join('');
+ if(T.length){
+  const M=document.createElement('div');M.className='tm';
+  M.innerHTML='<div class="tm-b"></div><div class="tm-c" role="dialog" aria-modal="true"><button type="button" class="tm-x" aria-label="إغلاق">✕</button><div class="tm-h"></div><div class="tm-body"></div></div>';
+  document.body.appendChild(M);
+  const box=M.querySelector('.tm-c'),head=M.querySelector('.tm-h'),bodyEl=M.querySelector('.tm-body');
+  let last=null;
+  const shut=()=>{M.classList.remove('open');document.body.style.overflow='';if(last&&last.focus)last.focus();};
+  M.querySelector('.tm-b').addEventListener('click',shut);
+  M.querySelector('.tm-x').addEventListener('click',shut);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('open'))shut()});
+  const openT=(t,src)=>{last=src;
+   head.innerHTML=`${pic(t)}<div><b>${esc(t.name)}</b>${t.role?`<span class="role">${esc(t.role)}</span>`:''}</div>`;
+   bodyEl.innerHTML=(t.qual?`<div class="q"><b>المؤهل:</b> ${esc(t.qual)}</div>`:'')+sec('الخبرة',lines(t,'exp'))+sec('المواد والمراحل',lines(t,'subj'))+sec('التدريب والشهادات',lines(t,'train'));
+   M.classList.add('open');document.body.style.overflow='hidden';box.scrollTop=0;M.querySelector('.tm-x').focus();};
+  $('depts').addEventListener('click',e=>{const b=e.target.closest('.tc[data-i]');if(!b)return;openT(TL[+b.dataset.i],b)});
+ }
 }
 })();

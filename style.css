@@ -254,18 +254,29 @@ section{scroll-margin-top:170px}
 .rs-disc{background:#f7f1e1;border:1px solid #e6d9b3;border-radius:10px;color:#6b5a2a;font-size:14px;line-height:1.7;padding:8px 12px;margin:12px 0 4px;text-align:center}
 
 /* ===== هيئة التدريس: كروت السيرة الذاتية ===== */
-.tc{text-align:right;padding:22px 20px 20px;display:flex;flex-direction:column;align-items:flex-start}
-.tc .av{width:62px;height:62px;margin:0 0 10px;font-family:"El Messiri",serif;font-size:28px;color:#8a6200;background:linear-gradient(135deg,#fdf7e8,#f4e7c9);border-width:2px}
-.tc .role{display:block;color:var(--green);font-size:13.5px;font-weight:600;margin-top:2px}
-.tc .q{font-size:14px;color:#4a5a72;line-height:1.85;background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:100%;margin-top:10px}
-.tc .q b{font-size:12.5px;color:var(--navy2);display:inline}
-.tc .av.pic{width:78px;height:78px;padding:0;border-width:3px;background:#eef1f9}
-.tc .tsec{width:100%;margin-top:12px}
-.tc .tsec .tsl{display:block;width:fit-content;font-size:12.5px;font-weight:700;color:#8a6200;background:#fbf4e4;border-radius:8px;padding:1px 10px;margin-bottom:6px}
-.tc .tsec ul.cv{margin:0}
-.tc ul.cv{list-style:none;margin:10px 0 0;padding:0;width:100%}
-.tc ul.cv li{position:relative;padding-right:15px;font-size:14px;line-height:1.9;color:#3f4d63;margin-bottom:5px}
-.tc ul.cv li::before{content:"";position:absolute;right:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.tg.one{grid-template-columns:1fr;justify-items:center}
-.tg.one .tc{max-width:560px;width:100%}
-.tcount{color:var(--mut);font-size:14.5px;margin:0 0 26px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:inline-block}
+.tc{text-align:right;padding:16px 18px 18px;display:flex;flex-direction:column;align-items:stretch}
+.tc .who{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.tc .av{width:58px;height:58px;margin:0;flex:none;border-width:2px;font-size:24px}
+.tc .av.pic{width:58px;height:58px;padding:0;background:#eef1f9}
+.tc .whot{min-width:0}
+.tc .whot b{font-family:"El Messiri",serif;font-size:17.5px;color:var(--navy2);line-height:1.45;display:block}
+.tc .role{display:block;color:var(--green);font-size:12.5px;font-weight:600}
+.tc .q{font-size:13px;color:#4a5a72;line-height:1.7;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.tc .q b{font-size:11.5px;color:var(--navy2)}
+.tc .tsec{margin-top:9px}
+.tc .tsl{display:block;font-size:11.5px;font-weight:700;color:#8a6200;margin-bottom:2px}
+.tc ul.cv{list-style:none;margin:0;padding:0}
+.tc ul.cv li{position:relative;padding-right:13px;font-size:13.2px;line-height:1.75;color:#3f4d63;margin-bottom:2px}
+.tc ul.cv li::before{content:"";position:absolute;right:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.dept{margin-bottom:34px}
+.dept h3{font-size:24px;margin-bottom:12px;padding-bottom:6px;gap:10px}
+.dept h3 .svg{width:24px;height:24px}
+.dcnt{font-size:12.5px;font-weight:600;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:20px;padding:0 10px;line-height:1.9;font-family:"IBM Plex Sans Arabic",sans-serif}
+.tg{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+@media(min-width:760px){.tg.two{grid-template-columns:repeat(2,1fr)}.tg.one{grid-template-columns:1fr}}
+.tc.wide{display:grid;grid-template-columns:250px 1fr;gap:8px 26px;align-items:start}
+.tc.wide .who{grid-column:1;margin-bottom:0}
+.tc.wide .q{grid-column:1}
+.tc.wide .secs{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-content:start}
+@media(max-width:759px){.tc.wide{display:flex;flex-direction:column}.tc.wide .secs{display:block}.dept h3{font-size:22px}}
+.tcount{color:var(--mut);font-size:14px;margin:0 0 22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px;display:inline-block}

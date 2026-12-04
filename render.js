@@ -44,12 +44,13 @@ if($('depts')){
  const T=D.teachers||[];
  const lines=(t,k)=>{const v=t[k];return (Array.isArray(v)?v:String(v||'').split('\n')).map(x=>String(x).trim()).filter(Boolean)};
  const sec=(l,a)=>a.length?`<div class="tsec"><span class="tsl">${l}</span><ul class="cv">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
- const card=t=>{if(!t.name)return `<div class="tc">${avatar('')}<b class="ph">اسم المعلم / المعلمة</b><span class="tag g">${esc(t.subject||'')}</span><p class="ph">سطر قصير عن المعلم</p></div>`;
+ const card=(t,wide)=>{if(!t.name)return `<div class="tc">${avatar('')}<b class="ph">اسم المعلم / المعلمة</b><p class="ph">سطر قصير عن المعلم</p></div>`;
   const E=lines(t,'exp'),S2=lines(t,'subj'),R=lines(t,'train'),L2=lines(t,'cv');
   const body=(E.length||S2.length||R.length)?(sec('الخبرة',E)+sec('المواد والمراحل',S2)+sec('التدريب والشهادات',R)):sec('نبذة',L2);
-  return `<div class="tc">${t.photo?`<div class="av pic"><img src="${esc(t.photo)}" alt="${esc(t.name)}" loading="lazy"></div>`:`<div class="av">${esc(String(t.name).trim().charAt(0))}</div>`}<b>${esc(t.name)}</b>${t.role?`<span class="role">${esc(t.role)}</span>`:''}${t.qual?`<div class="q"><b>المؤهل:</b> ${esc(t.qual)}</div>`:''}${body}${(!body&&t.line)?`<p>${esc(t.line)}</p>`:''}</div>`};
+  const pic=t.photo?`<div class="av pic"><img src="${esc(t.photo)}" alt="${esc(t.name)}" loading="lazy"></div>`:`<div class="av">${esc(String(t.name).trim().charAt(0))}</div>`;
+  return `<div class="tc${wide?' wide':''}"><div class="who">${pic}<div class="whot"><b>${esc(t.name)}</b>${t.role?`<span class="role">${esc(t.role)}</span>`:''}</div></div>${t.qual?`<div class="q"><b>المؤهل:</b> ${esc(t.qual)}</div>`:''}<div class="secs">${body}${(!body&&t.line)?`<p>${esc(t.line)}</p>`:''}</div></div>`};
  const groups=T.length?SUBJECTS.filter(g=>T.some(t=>t.subject===g)).concat(T.map(t=>t.subject).filter((g,i,a)=>!SUBJECTS.includes(g)&&a.indexOf(g)===i)):SUBJECTS.slice();
- $('depts').innerHTML=(T.length?`<p class="tcount">${T.length} معلمًا ومعلمة في ${groups.length} أقسام · البيانات كما وردت في استمارة بيانات المعلمين، بدون بيانات تواصل.</p>`:'')+groups.map(g=>{const L=T.filter(t=>t.subject===g);const cards=L.length?L:[{},{},{}];
-  return `<div class="dept"><h3>${ic(SUBJ_ICON[g]||'book')}${esc(g)}</h3><div class="tg${L.length===1?' one':''}">${cards.map(card).join('')}</div></div>`}).join('');
+ $('depts').innerHTML=(T.length?`<p class="tcount">${T.length} معلمًا ومعلمة في ${groups.length} أقسام · البيانات كما وردت في استمارة بيانات المعلمين، بدون بيانات تواصل.</p>`:'')+groups.map(g=>{const L=T.filter(t=>t.subject===g);const cards=L.length?L:[{},{},{}];const cls=L.length===1?' one':(L.length===2?' two':'');
+  return `<div class="dept"><h3>${ic(SUBJ_ICON[g]||'book')}${esc(g)}${L.length>1?`<span class="dcnt">${L.length} معلمين</span>`:''}</h3><div class="tg${cls}">${cards.map(t=>card(t,L.length===1)).join('')}</div></div>`}).join('');
 }
 })();

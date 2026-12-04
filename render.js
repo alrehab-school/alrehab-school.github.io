@@ -43,7 +43,7 @@ if($('h-title')){
 if($('depts')){
  const T=D.teachers||[];
  const lines=(t,k)=>{const v=t[k];return (Array.isArray(v)?v:String(v||'').split('\n')).map(x=>String(x).trim()).filter(Boolean)};
- const sec=(l,a)=>a.length?`<div class="sec"><span class="lb">${l}</span><ul class="cv">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+ const sec=(l,a)=>a.length?`<div class="tsec"><span class="tsl">${l}</span><ul class="cv">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
  const card=t=>{if(!t.name)return `<div class="tc">${avatar('')}<b class="ph">اسم المعلم / المعلمة</b><span class="tag g">${esc(t.subject||'')}</span><p class="ph">سطر قصير عن المعلم</p></div>`;
   const E=lines(t,'exp'),S2=lines(t,'subj'),R=lines(t,'train'),L2=lines(t,'cv');
   const body=(E.length||S2.length||R.length)?(sec('الخبرة',E)+sec('المواد والمراحل',S2)+sec('التدريب والشهادات',R)):sec('نبذة',L2);

@@ -49,7 +49,9 @@ if($('depts')){
  const card=(t,wide)=>{if(!t.name)return `<div class="tc">${avatar('')}<span class="whot"><b class="ph">اسم المعلم / المعلمة</b></span></div>`;
   const i=TL.push(t)-1;
   return `<button type="button" class="tc${wide?' wide':''}" data-i="${i}" aria-label="سيرة ${esc(t.name)}">${pic(t)}<span class="whot"><b>${esc(t.name)}</b>${t.role?`<span class="role">${esc(t.role)}</span>`:''}</span><span class="go" aria-hidden="true">‹</span></button>`;};
- const groups=T.length?SUBJECTS.filter(g=>T.some(t=>t.subject===g)).concat(T.map(t=>t.subject).filter((g,i,a)=>!SUBJECTS.includes(g)&&a.indexOf(g)===i)):SUBJECTS.slice();
+ const have=[...new Set(T.map(t=>t.subject).filter(Boolean))];
+ const saved=(D.deptorder||[]).filter(g=>have.includes(g));
+ const groups=T.length?saved.concat(SUBJECTS.filter(g=>have.includes(g)&&!saved.includes(g))).concat(have.filter(g=>!SUBJECTS.includes(g)&&!saved.includes(g))):SUBJECTS.slice();
  $('depts').innerHTML=(T.length?`<p class="tcount">${T.length} معلمًا ومعلمة في ${groups.length} أقسام · اضغط على اسم المعلم لعرض سيرته · بدون بيانات تواصل.</p>`:'')+groups.map(g=>{const L=T.filter(t=>t.subject===g);const cards=L.length?L:[{},{},{}];const cls=L.length===1?' one':(L.length===2?' two':'');
   return `<div class="dept"><h3>${ic(SUBJ_ICON[g]||'book')}${esc(g)}${L.length>1?`<span class="dcnt">${L.length} معلمين</span>`:''}</h3><div class="tg${cls}">${cards.map(t=>card(t,L.length===1)).join('')}</div></div>`}).join('');
  if(T.length){

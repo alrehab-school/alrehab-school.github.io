@@ -128,7 +128,7 @@ footer a{display:block;padding:1px 0}footer a:hover{color:var(--gold2)}
 .lb{position:fixed;inset:0;background:rgba(3,13,36,.92);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}.lb.open{display:flex}.lb img{max-height:88vh;border-radius:14px}
 @media(min-width:760px){.hero h1{font-size:60px}.stats .row{grid-template-columns:repeat(4,1fr)}.stat{border-bottom:0;border-left:1px solid var(--line)}
 .cards.c3{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.docs{grid-template-columns:1fr 1fr}.gal{grid-template-columns:repeat(4,1fr)}.gal figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-.staff{grid-template-columns:repeat(4,1fr)}.tg{grid-template-columns:repeat(3,1fr)}.news{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1.5fr 1fr 1fr 1fr}.pg h1{font-size:58px}}
+.staff{grid-template-columns:repeat(4,1fr)}.tg{grid-template-columns:repeat(2,1fr)}.news{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1.5fr 1fr 1fr 1fr}.pg h1{font-size:58px}}
 @media(min-width:1000px){.hero .grid{grid-template-columns:1.15fr .85fr}nav.links{display:flex}.menu{display:none}}
 @media(min-width:1000px){.c2{left:-64px;top:6px}.c1{right:-52px}}
 /* admin */
@@ -252,3 +252,16 @@ section{scroll-margin-top:170px}
 .rs-terms{display:flex;gap:8px;margin:4px 0 6px}.rs-terms button{flex:1;font:700 15px "IBM Plex Sans Arabic";padding:10px;border-radius:30px;border:1.5px solid var(--line);background:#fff;color:var(--navy2);cursor:pointer}.rs-terms button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:var(--gold);color:#2a1c00}
 
 .rs-disc{background:#f7f1e1;border:1px solid #e6d9b3;border-radius:10px;color:#6b5a2a;font-size:14px;line-height:1.7;padding:8px 12px;margin:12px 0 4px;text-align:center}
+
+/* ===== هيئة التدريس: كروت السيرة الذاتية ===== */
+.tc{text-align:right;padding:22px 20px 20px;display:flex;flex-direction:column;align-items:flex-start}
+.tc .av{width:62px;height:62px;margin:0 0 10px;font-family:"El Messiri",serif;font-size:28px;color:#8a6200;background:linear-gradient(135deg,#fdf7e8,#f4e7c9);border-width:2px}
+.tc .role{display:block;color:var(--green);font-size:13.5px;font-weight:600;margin-top:2px}
+.tc .q{font-size:14px;color:#4a5a72;line-height:1.85;background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:100%;margin-top:10px}
+.tc .q b{font-size:12.5px;color:var(--navy2);display:inline}
+.tc ul.cv{list-style:none;margin:10px 0 0;padding:0;width:100%}
+.tc ul.cv li{position:relative;padding-right:15px;font-size:14px;line-height:1.9;color:#3f4d63;margin-bottom:5px}
+.tc ul.cv li::before{content:"";position:absolute;right:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.tg.one{grid-template-columns:1fr;justify-items:center}
+.tg.one .tc{max-width:560px;width:100%}
+.tcount{color:var(--mut);font-size:14.5px;margin:0 0 26px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:inline-block}

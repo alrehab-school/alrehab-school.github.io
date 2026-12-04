@@ -35,8 +35,8 @@ const DEFAULT={
  parents:{services:['متابعة الحضور والغياب','الاطلاع على الجداول والنتائج','تقديم إذن غياب أو طلب إلى الإدارة','الاشتراك في إشعارات المدرسة'],council:'اجتماعات دورية لمناقشة مستوى الطلاب وتطوير العملية التعليمية، وصندوق لاستقبال مقترحات الأهالي وشكاواهم.'},
  contact:{address:'برشوم، مركز قها، محافظة القليوبية',phone:'0132426616',whatsapp:'',email:'schoolalrehab@gmail.com',hours:'',map:'',fb:FB}
 };
-const SUBJECTS=['اللغة العربية','اللغة الإنجليزية','الرياضيات','العلوم','الدراسات الاجتماعية','الحاسب الآلي','التربية الدينية','التربية الرياضية والفنية'];
-const SUBJ_ICON={'اللغة العربية':'book','اللغة الإنجليزية':'globe','الرياضيات':'scale','العلوم':'flask','الدراسات الاجتماعية':'cal','الحاسب الآلي':'pc','التربية الدينية':'star','التربية الرياضية والفنية':'ball'};
+const SUBJECTS=['الإدارة المدرسية','اللغة العربية','اللغة الإنجليزية','الرياضيات','العلوم','الحاسب الآلي وتكنولوجيا التعليم','الدراسات الاجتماعية','التربية الدينية','التربية الرياضية','المكتبات'];
+const SUBJ_ICON={'الإدارة المدرسية':'award','اللغة العربية':'book','اللغة الإنجليزية':'globe','الرياضيات':'scale','العلوم':'flask','الحاسب الآلي وتكنولوجيا التعليم':'pc','الدراسات الاجتماعية':'cal','التربية الدينية':'star','التربية الرياضية':'ball','المكتبات':'doc'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(n,c)=>`<svg class="svg ${c||''}"><use href="#i-${n}"/></svg>`;
 function injectSprite(){if(document.getElementById('sprite'))return;document.body.insertAdjacentHTML('afterbegin','<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true">'+Object.entries(ICONS).map(([k,v])=>`<symbol id="i-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${v}</symbol>`).join('')+'</svg>')}

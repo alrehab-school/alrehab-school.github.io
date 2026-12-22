@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="crest.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>الأنشطة والإنجازات | مدرسة الرحاب الثانوية المشتركة ببرشوم</title></head><body>
+<div id="shell"></div>
+<div class="pg"><div class="wrap"><span class="eyebrow">مدرسة الرحاب الثانوية المشتركة ببرشوم</span><h1 style="margin-top:14px">الأنشطة <span class="goldtxt">والإنجازات</span></h1><p>إنجازات المدرسة وفعالياتها وأنشطتها، كما تُعلن على صفحة المدرسة الرسمية.</p></div></div>
+<section class="dark"><div class="wrap"><div class="sec-h"><small>الإنجازات</small><h2>إنجازات نفتخر بها</h2></div><div class="cards c3" id="achg"></div></div></section>
+<section><div class="wrap"><div class="sec-h"><small>الأنشطة والفعاليات</small><h2>حياة مدرسية نابضة</h2></div><div class="cards c3" id="actg"></div>
+<div class="sec-h" style="margin:56px 0 26px"><h2 style="font-size:30px">صور الأنشطة والإنجازات</h2></div><div class="gal" id="galg"></div>
+<p class="hint" style="text-align:center;margin-top:26px">فيديوهات الأنشطة والفعاليات متاحة على <a href="https://www.facebook.com/alrehab2014" target="_blank" rel="noopener">صفحة المدرسة الرسمية على فيسبوك</a>.</p>
+</div></section>
+<div id="foot"></div><div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbi" alt=""></div>
+<script src="site.js?v=20261223b"></script>
+<script>
+(async()=>{
+ injectSprite();
+ const D=await loadData();
+ document.getElementById('shell').outerHTML=shell('');
+ document.getElementById('foot').outerHTML=footer(D);
+ const L=(D.achievements||[]);
+ const card=x=>`<div class="card"><div class="ic">${ic(x.kind==='achievement'?'trophy':'star')}</div><h3>${esc(x.t)}</h3><p>${esc(x.body)}</p>${x.date?`<div style="margin-top:12px"><span class="tag">${esc(x.date)}</span></div>`:''}</div>`;
+ const A=L.filter(x=>x.kind==='achievement'),B=L.filter(x=>x.kind!=='achievement');
+ document.getElementById('achg').innerHTML=A.length?A.map(card).join(''):'<p class="hint">تُضاف الإنجازات من إدارة المدرسة.</p>';
+ document.getElementById('actg').innerHTML=B.length?B.map(card).join(''):'<p class="hint">تُضاف الأنشطة من إدارة المدرسة.</p>';
+ const G=[{img:'img/green.jpg',cap:'شهادة تهنئة بالمركز الأول على مستوى محافظة القليوبية - مسابقة المدرسة الخضراء'},{img:'img/g1.jpg',cap:'طابور وأنشطة الطلاب'},{img:'img/g2.jpg',cap:'فعالية بساحة المدرسة'},{img:'img/g3.jpg',cap:'فعالية بساحة المدرسة'},{img:'img/g4.jpg',cap:'لقاء مع الطلاب'},{img:'img/m1.jpg',cap:'فعالية بالمدرسة'}];
+ document.getElementById('galg').innerHTML=G.map(g=>`<figure onclick="lbi.src='${esc(g.img)}';lb.classList.add('open')"><img src="${esc(g.img)}" alt="${esc(g.cap)}" loading="lazy"><figcaption>${esc(g.cap)}</figcaption></figure>`).join('');
+})();
+</script></body></html>

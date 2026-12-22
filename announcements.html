@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="crest.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>إعلانات المدرسة | مدرسة الرحاب الثانوية المشتركة ببرشوم</title></head><body>
+<div id="shell"></div>
+<div class="pg"><div class="wrap"><span class="eyebrow">مدرسة الرحاب الثانوية المشتركة ببرشوم</span><h1 style="margin-top:14px">إعلانات <span class="goldtxt">المدرسة</span></h1><p>مواعيد الامتحانات والتعليمات والقرارات المهمة، تُحدَّث أولاً بأول.</p></div></div>
+<section><div class="wrap"><div class="cards c3" id="anng"></div></div></section>
+<div id="foot"></div>
+<script src="site.js?v=20261223a"></script>
+<script>
+(async()=>{
+ const D=await loadData();
+ document.getElementById('shell').outerHTML=shell('');
+ document.getElementById('foot').outerHTML=footer(D);
+ const L=(D.announcements||[]);
+ document.getElementById('anng').innerHTML=L.length?L.map(a=>`<div class="card"><div class="ic">${ic(a.tag==='امتحانات'?'cal':(a.tag==='تعليمات'?'check':'mega'))}</div><h3>${esc(a.t)}</h3><p>${esc(a.body)}</p><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><span class="tag">${esc(a.date||'')}</span>${a.tag?`<span class="tag">${esc(a.tag)}</span>`:''}</div></div>`).join(''):'<p class="hint">لا توجد إعلانات منشورة حالياً.</p>';
+})();
+</script></body></html>

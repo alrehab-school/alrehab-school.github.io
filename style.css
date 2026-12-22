@@ -319,3 +319,15 @@ section{scroll-margin-top:170px}
 .btn.gold{background:linear-gradient(135deg,#f0d79a,var(--gold));box-shadow:0 10px 26px rgba(192,147,47,.36)}
 header.top{background:rgba(8,48,32,.82);border-bottom:1px solid rgba(236,208,144,.3)}
 .drawer{background:#0a3d28}
+
+/* vision & mission */
+.vm{display:grid;gap:24px;margin-top:6px}
+@media(min-width:900px){.vm{grid-template-columns:1fr 1.2fr;align-items:stretch}}
+.vm .box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 32px;box-shadow:var(--sh)}
+.vm .box.dark{background:linear-gradient(160deg,#052e1f,#0b4a30 62%,#07422b);border-color:rgba(236,208,144,.32);color:#fff;box-shadow:0 18px 48px rgba(10,61,40,.28)}
+.vm h3{font-size:25px;margin-bottom:16px;color:var(--gold)}
+.vm .box.dark h3{color:var(--gold2)}
+.vm .vision{font-size:22px;line-height:1.95;font-weight:600}
+.vm ol{list-style:none;counter-reset:v;display:grid;gap:14px}
+.vm ol li{counter-increment:v;position:relative;padding-right:46px;line-height:1.85;font-size:16.5px}
+.vm ol li:before{content:counter(v);position:absolute;right:0;top:7px;width:30px;height:30px;border-radius:50%;background:rgba(192,147,47,.16);color:var(--gold);font-weight:700;display:grid;place-items:center;font-size:14px;font-family:"IBM Plex Sans Arabic"}

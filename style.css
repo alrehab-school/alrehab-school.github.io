@@ -418,3 +418,9 @@ section{padding:96px 0}
  .ach .row{padding:10px 12px;gap:10px}
  .ach .row b{font-size:14px}.ach .row .svg{font-size:20px}
 }
+
+/* about polish */
+.fact .ic{color:#9c7526!important}
+.ach .row .svg{color:#9c7526!important}
+#about{padding-bottom:52px}
+#vision{padding-top:52px}

@@ -424,3 +424,7 @@ section{padding:96px 0}
 .ach .row .svg{color:#9c7526!important}
 #about{padding-bottom:52px}
 #vision{padding-top:52px}
+/* about icons + navy accents polish */
+.fact .ic .svg{color:#9c7526!important}
+.tc .role,.idc-nm .role{color:#8a6a2a}
+.tm-h{background:radial-gradient(320px 120px at 88% 0%,rgba(236,216,160,.22),transparent 60%),linear-gradient(150deg,#071628,#12294a)!important}

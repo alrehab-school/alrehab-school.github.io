@@ -20,7 +20,7 @@ if($('h-title')){
  const row=it.map(x=>`<a href="${esc(x.url||'#news')}">${esc(x.t)}</a>`).join('<i class="dot"></i>')+'<i class="dot"></i>';
  const el=document.createElement('div');el.className='tick';el.setAttribute('role','region');el.setAttribute('aria-label','شريط الأخبار');
  el.innerHTML=`<div class="wrap tk"><span class="tl">${ic('mega')} ${esc(T.label||'آخر الأخبار')}</span><div class="tkr"><div class="tt" style="--d:${sp}s;animation-direction:${T.dir==='left'?'normal':'reverse'}"><div class="tr">${row}</div><div class="tr" aria-hidden="true">${row}</div></div></div></div>`;
- document.querySelector('header.top').appendChild(el);document.body.classList.add('hastick')})();
+ const _h=document.getElementById('tkhost');(_h||document.querySelector('header.top')).appendChild(el);if(!_h)document.body.classList.add('hastick')})();
  $('schg').innerHTML=(D.schedules||[]).length?D.schedules.map(d=>`<figure class="sc" onclick="lbi.src='${esc(d.img)}';lb.classList.add('open')"><div class="im"><img src="${esc(d.img)}" alt="${esc(d.title)}" loading="lazy"></div><figcaption><b>${esc(d.title)}</b><small>${esc(d.note||'')}</small></figcaption></figure>`).join(''):'<p class="hint" style="text-align:center"><span class="tag">تُضاف الجداول من إدارة المدرسة</span></p>';
  const q=D.quality||{},ph=(t)=>`<span class="tag">${t}</span>`;
  $('qv').innerHTML=q.vision?esc(q.vision):ph('تُضاف رؤية وحدة الجودة من إدارة المدرسة');$('qm').innerHTML=q.mission?esc(q.mission):ph('تُضاف الرسالة من إدارة المدرسة');$('qf').innerHTML=q.followup?esc(q.followup):ph('تُضاف آلية المتابعة والتحسين من إدارة المدرسة');

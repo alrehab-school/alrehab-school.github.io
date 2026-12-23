@@ -11,7 +11,6 @@ if($('h-title')){
  if(D.hero.image)$('heroimg').style.backgroundImage=`url(${D.hero.image})`;
  $('h-fb').href=C.fb||FB;$('h-fb').innerHTML=ic('fb')+' صفحتنا على فيسبوك';
  if(D.announcement.on&&D.announcement.text){$('alert').outerHTML=`<div class="alert" style="position:fixed;top:74px;right:0;left:0">${ic('mega')}${esc(D.announcement.text)}</div>`}
- $('stats').innerHTML=D.stats.map(s=>`<div class="stat"><b class="${s.n?'':'ph'}">${esc(s.n||'—')}</b><span>${esc(s.l)}</span></div>`).join('');
  const ap=$('a-photo');if(D.about.image){ap.style.backgroundImage=`linear-gradient(rgba(6,26,67,.1),rgba(6,26,67,.1)),url(${D.about.image})`;ap.innerHTML=''}else ap.innerHTML=`<img class="wm" src="crest.jpg" alt=""><b class="disp" style="font-size:24px">مدرسة الرحاب</b><small style="color:var(--gold2)">تربية · تعليم · تميز</small>`;
  $('a-text').textContent=D.about.text;
  [['v1','grad','تربية'],['v2','book','تعليم'],['v3','trophy','تميز'],['v4','users','شراكة']].forEach(([i,n,t])=>$(i).innerHTML=ic(n)+t);

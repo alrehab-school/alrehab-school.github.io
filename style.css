@@ -604,3 +604,10 @@ body.menuopen{overflow:hidden}
 /* chips clear of the ticker */
 @media(min-width:760px){.hero .chip{bottom:-68px!important}}
 @media(min-width:1100px){.hero .chip{bottom:-70px!important}}
+/* tablet hero height */
+
+@media(max-width:1099px) and (min-width:760px){
+ .hero{min-height:0!important;padding-bottom:56px!important;padding-top:70px!important}
+ body.hastick .hero{padding-top:70px!important}
+ .hero .chip{bottom:-52px!important}
+}

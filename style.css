@@ -558,3 +558,10 @@ body.menuopen{overflow:hidden}
 @media(max-width:1099px){
  .drawer,body.hastick .drawer{top:80px!important;max-height:calc(100vh - 80px)!important}
 }
+/* map links */
+.fact.maplink{text-decoration:none;color:inherit;transition:.25s}
+.fact.maplink:hover{border-color:var(--gold);box-shadow:0 16px 34px rgba(11,31,58,.12)}
+.fact.maplink .open{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:#8a6a2a;font-style:normal}
+.mapwrap{display:grid;gap:12px}
+.mapbtn{justify-content:center}
+.map{overflow:hidden}

@@ -1,0 +1,44 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="crest.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261225a"><title>خبر | مدرسة الرحاب الثانوية المشتركة ببرشوم</title>
+<meta name="description" content="خبر من مدرسة الرحاب الثانوية المشتركة ببرشوم، إدارة قها التعليمية، محافظة القليوبية.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="مدرسة الرحاب الثانوية المشتركة ببرشوم"><meta property="og:title" id="ogtitle" content="خبر | مدرسة الرحاب الثانوية المشتركة ببرشوم"><meta property="og:description" id="ogdesc" content=""><meta property="og:image" id="ogimg" content="https://alrehab-school.github.io/crest.jpg"></head><body>
+<div id="shell"></div>
+<div class="pg"><div class="wrap"><span class="eyebrow" id="arteb">أخبار المدرسة</span><h1 id="arttitle" style="margin-top:14px;font-size:clamp(24px,4.4vw,42px);line-height:1.65"></h1><p id="artdate"></p></div></div>
+<section><div class="wrap"><div id="art"></div></div></section>
+<div id="foot"></div>
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbi" alt=""></div>
+<script src="site.js?v=20261225a"></script>
+<script>
+(async()=>{
+ injectSprite();
+ const D=await loadData();
+ document.getElementById('shell').outerHTML=shell('');
+ document.getElementById('foot').outerHTML=footer(D);
+ const q=new URLSearchParams(location.search);
+ const id=q.get('id')||q.get('n')||'';
+ const idx=q.get('i');
+ const L=(D.news||[]);
+ let N=L.find(x=>String(x.id)===String(id));
+ if(!N&&idx!==null&&L[+idx])N=L[+idx];
+ const T=document.getElementById('arttitle'),DT=document.getElementById('artdate'),A=document.getElementById('art');
+ if(!N){T.textContent='الخبر غير موجود';DT.textContent='';A.innerHTML='<div class="art"><div class="art-b"><p>قد يكون الرابط قديماً أو تم حذف هذا الخبر من الموقع.</p><p style="margin-top:18px"><a class="btn gold" href="index.html#news">كل أخبار المدرسة</a></p></div></div>';return}
+ T.textContent=N.title;
+ DT.textContent=(N.date||'')+(N.date?' · ':'')+'مدرسة الرحاب الثانوية المشتركة ببرشوم';
+ document.title=N.title+' | مدرسة الرحاب الثانوية المشتركة ببرشوم';
+ const setMeta=(sel,v)=>{const m=document.querySelector(sel);if(m&&v)m.setAttribute('content',v)};
+ setMeta('#ogtitle',N.title);setMeta('#ogdesc',String(N.body||'').replace(/\s+/g,' ').trim().slice(0,180));
+ const imgs=(Array.isArray(N.imgs)&&N.imgs.length)?N.imgs:(N.img?[N.img]:[]);
+ const caps=Array.isArray(N.imgcaps)?N.imgcaps:[];
+ if(imgs.length){const first=String(imgs[0]);setMeta('#ogimg',/^https?:/.test(first)?first:'https://alrehab-school.github.io/'+first.replace(/^\.?\//,''));}
+ const paras=String(N.body||'').split(/\n{2,}/).map(x=>x.trim()).filter(Boolean).map(x=>'<p>'+esc(x).replace(/\n/g,'<br>')+'</p>').join('');
+ const others=L.filter(x=>x!==N).slice(0,4);
+ A.innerHTML='<article class="art">'
+  +(imgs.length?'<div class="art-imgs'+(imgs.length>1?' two':'')+'">'+imgs.map((u,i)=>'<figure><img src="'+esc(u)+'" alt="'+esc(caps[i]||(N.title+' - صورة '+(i+1)))+'" loading="lazy">'+(caps[i]?'<figcaption>'+esc(caps[i])+'</figcaption>':'')+'</figure>').join('')+'</div>':'')
+  +'<div class="art-b">'+paras+'</div>'
+  +'<div class="art-sh"><button class="btn gold" id="shbtn">'+ic('link')+' نسخ رابط الخبر</button><a class="btn navy" href="index.html#news">كل الأخبار</a></div>'
+  +(others.length?'<div class="art-more"><h3>أخبار أخرى</h3>'+others.map(o=>'<a href="news.html?id='+encodeURIComponent(o.id||'')+'"><b>'+esc(o.title)+'</b><small>'+esc(o.date||'')+'</small></a>').join('')+'</div>':'')
+  +'</article>';
+ A.querySelectorAll('.art-imgs figure').forEach(f=>{f.onclick=()=>{document.getElementById('lbi').src=f.querySelector('img').src;document.getElementById('lb').classList.add('open')}});
+ const b=document.getElementById('shbtn');
+ if(b)b.onclick=async()=>{const u=location.href;try{await navigator.clipboard.writeText(u);b.textContent='تم نسخ الرابط ✓'}catch(e){window.prompt('انسخ رابط الخبر:',u)}};
+})();
+</script></body></html>
